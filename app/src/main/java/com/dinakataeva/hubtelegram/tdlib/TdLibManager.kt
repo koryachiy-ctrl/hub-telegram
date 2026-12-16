@@ -294,9 +294,9 @@ class TdLibManager(
             return
         }
 
-        val replyTo = if (replyToMessageId != 0L) TdApi.InputMessageReplyToMessage(replyToMessageId, null, 0) else null
+        val replyTo = if (replyToMessageId != 0L) TdApi.InputMessageReplyToMessage(replyToMessageId, null, 0, "") else null
         val content = TdApi.InputMessageText(TdApi.FormattedText(text, null), null, false)
-        client?.send(TdApi.SendMessage(chatId, 0L, replyTo, null, null, content)) { res ->
+        client?.send(TdApi.SendMessage(chatId, null, replyTo, null, null, content)) { res ->
             if (res is TdApi.Error) _lastError.value = res.message
         }
     }
@@ -341,7 +341,7 @@ class TdLibManager(
                         id = s.id,
                         deviceModel = s.deviceModel,
                         applicationName = "${s.applicationName} ${s.applicationVersion}",
-                        country = s.country,
+                        country = s.location,
                         ip = s.ipAddress,
                         isCurrent = s.isCurrent,
                         lastActive = if (s.isCurrent) "Активен сейчас" else timeFormat.format(Date(s.lastActiveDate * 1000L))

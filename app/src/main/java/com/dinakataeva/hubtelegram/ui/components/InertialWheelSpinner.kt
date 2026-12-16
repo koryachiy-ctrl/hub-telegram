@@ -315,86 +315,56 @@ fun InertialWheelSpinner(
             val offsetY = (sin(angleRad) * iconOrbitDp.value).dp
             val isCurrent = dest == selectedDestination
 
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .padding(0.dp)
-                    .align(Alignment.Center)
-                    .let { mod ->
-                        // Используем layout-смещение через graphicsLayer-подобный offset
-                        mod
-                    }
-            ) {}
-
-            Box(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(56.dp)
-                    .padding(0.dp)
-            )
-
-            // Размещаем иконку + подпись на орбите
-            androidx.compose.foundation.layout.BoxWithConstraints(
+            androidx.compose.ui.layout.Layout(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(64.dp)
-                        .align(Alignment.Center)
-                        .padding(0.dp)
-                        .let { m ->
-                            androidx.compose.ui.layout.Layout(
-                                content = {
-                                    Column(
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        modifier = Modifier
-                                            .clip(CircleShape)
-                                            .clickable(enabled = !isSpinning) {
-                                                if (isCurrent) {
-                                                    onOpenSelected(dest)
-                                                } else {
-                                                    scope.launch {
-                                                        val target = -index * sectorSweep
-                                                        rotationAnim.animateTo(
-                                                            targetValue = target,
-                                                            animationSpec = tween(550, easing = inertialEaseOut)
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                            .padding(4.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = dest.icon,
-                                            contentDescription = dest.title,
-                                            tint = if (isCurrent) Color.White else BloodOledColors.TextSecondary,
-                                            modifier = Modifier.size(if (isCurrent) 24.dp else 20.dp)
-                                        )
-                                        Spacer(Modifier.height(2.dp))
-                                        Text(
-                                            text = dest.shortTitle,
-                                            color = if (isCurrent) Color.White else BloodOledColors.TextSecondary,
-                                            fontSize = 10.sp,
-                                            fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
-                                            textAlign = TextAlign.Center,
-                                            maxLines = 1
+                content = {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable(enabled = !isSpinning) {
+                                if (isCurrent) {
+                                    onOpenSelected(dest)
+                                } else {
+                                    scope.launch {
+                                        val target = -index * sectorSweep
+                                        rotationAnim.animateTo(
+                                            targetValue = target,
+                                            animationSpec = tween(550, easing = inertialEaseOut)
                                         )
                                     }
                                 }
-                            ) { measurables, constraints ->
-                                val placeable = measurables.first().measure(constraints)
-                                layout(constraints.maxWidth, constraints.maxHeight) {
-                                    val px = (cos(angleRad) * iconOrbitDp.toPx()).roundToInt()
-                                    val py = (sin(angleRad) * iconOrbitDp.toPx()).roundToInt()
-                                    placeable.placeRelative(
-                                        x = (constraints.maxWidth - placeable.width) / 2 + px,
-                                        y = (constraints.maxHeight - placeable.height) / 2 + py
-                                    )
-                                }
                             }
-                        }
-                )
+                            .padding(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = dest.icon,
+                            contentDescription = dest.title,
+                            tint = if (isCurrent) Color.White else BloodOledColors.TextSecondary,
+                            modifier = Modifier.size(if (isCurrent) 24.dp else 20.dp)
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = dest.shortTitle,
+                            color = if (isCurrent) Color.White else BloodOledColors.TextSecondary,
+                            fontSize = 10.sp,
+                            fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1
+                        )
+                    }
+                }
+            ) { measurables, constraints ->
+                val childConstraints = constraints.copy(minWidth = 0, minHeight = 0)
+                val placeable = measurables.first().measure(childConstraints)
+                layout(constraints.maxWidth, constraints.maxHeight) {
+                    val px = (cos(angleRad) * iconOrbitDp.toPx()).roundToInt()
+                    val py = (sin(angleRad) * iconOrbitDp.toPx()).roundToInt()
+                    placeable.placeRelative(
+                        x = (constraints.maxWidth - placeable.width) / 2 + px,
+                        y = (constraints.maxHeight - placeable.height) / 2 + py
+                    )
+                }
             }
         }
 
