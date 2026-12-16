@@ -191,32 +191,13 @@ fun InertialWheelSpinner(
                         },
                         onDragEnd = {
                             scope.launch {
-                                val speed = abs(angularVelocityDegPerSec)
-                                val dir = if (angularVelocityDegPerSec == 0f) 1f else sign(angularVelocityDegPerSec)
-
-                                val targetRaw = if (speed > 110f) {
-                                    // Сильная крутка: несколько оборотов + плавная остановка за 3.2 - 5.0 секунд
-                                    val normalizedStrength = ((speed - 110f) / 1400f).coerceIn(0f, 1f)
-                                    val extraDegrees = 540f + normalizedStrength * 1440f
-                                    rotationAnim.value + dir * extraDegrees
-                                } else {
-                                    rotationAnim.value
-                                }
-
-                                // Магнитная доводка к центру ближайшего сектора
-                                val snapped = (targetRaw / sectorSweep).roundToInt() * sectorSweep
-                                val durationMs = if (speed > 110f) {
-                                    val strength = ((speed - 110f) / 1400f).coerceIn(0f, 1f)
-                                    (3200 + (strength * 1800)).toInt().coerceIn(3000, 5000)
-                                } else {
-                                    420
-                                }
-
+                                // Быстрая и чёткая доводка к ближайшему сектору без долгого вращения
+                                val snapped = (rotationAnim.value / sectorSweep).roundToInt() * sectorSweep
                                 isSpinning = true
                                 rotationAnim.animateTo(
                                     targetValue = snapped,
                                     animationSpec = tween(
-                                        durationMillis = durationMs,
+                                        durationMillis = 200,
                                         easing = inertialEaseOut
                                     )
                                 )
@@ -330,7 +311,7 @@ fun InertialWheelSpinner(
                                         val target = -index * sectorSweep
                                         rotationAnim.animateTo(
                                             targetValue = target,
-                                            animationSpec = tween(550, easing = inertialEaseOut)
+                                            animationSpec = tween(220, easing = inertialEaseOut)
                                         )
                                     }
                                 }
@@ -398,7 +379,7 @@ fun InertialWheelSpinner(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = if (isSpinning) "КРУТИМ..." else "ВОЙТИ",
+                    text = "ВОЙТИ",
                     color = Color.White,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,

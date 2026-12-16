@@ -257,7 +257,7 @@ fun HubScreen(
             Spacer(Modifier.weight(1f))
 
             Text(
-                text = "Крутаните колесо — плавная остановка 3–5 сек",
+                text = "Выберите раздел колесом или нажатием",
                 color = BloodOledColors.TextSecondary,
                 fontSize = 11.sp
             )

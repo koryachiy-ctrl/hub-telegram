@@ -116,14 +116,14 @@ fun ChatsScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (selectingBeloved) "Выберите «Любимый чат ❤️»" else "Чаты Telegram",
+                        text = if (selectingBeloved) "Выберите 1 «Любимый чат ❤️»" else "Чаты Telegram",
                         color = BloodOledColors.TextPrimary,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
                     )
                     if (selectingBeloved) {
                         Text(
-                            text = "Нажмите на нужный диалог для закрепления",
+                            text = "Может быть только один — сразу откроется переписка",
                             color = BloodOledColors.RoseAccent,
                             fontSize = 11.sp
                         )
