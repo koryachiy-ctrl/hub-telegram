@@ -1,4 +1,4 @@
-name: Build hub_telegram APK
+name: Build Global goals APK
 
 on:
   push:
@@ -21,6 +21,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -36,5 +38,5 @@ jobs:
       - name: Upload app-debug.apk
         uses: actions/upload-artifact@v4
         with:
-          name: hub-telegram-26.06.27-apk
+          name: global-goals-26.06.27-apk
           path: app/build/outputs/apk/debug/app-debug.apk
